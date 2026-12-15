@@ -7,4 +7,11 @@ import { RouterLink } from '@angular/router';
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
 })
-export class Dashboard {}
+
+export class Dashboard {
+  fullName = "Paras Shelar";
+  enteredEmail = "parasshelar@gmail.com";
+  enteredPassword = "paras1234";
+  accountStatus = "active";
+
+}
