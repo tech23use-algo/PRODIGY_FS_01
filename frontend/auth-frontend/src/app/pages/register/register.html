@@ -3,19 +3,39 @@
     <h2>Create Account</h2>
     <h4>Enter your details to create a new account.</h4>
 
-    <p class="inputHeading">Full Name:</p>
-    <input type="text" placeholder="Enter your full name">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
 
-    <p class="inputHeading">Email:</p>
-    <input type="email" placeholder="Enter your email">
+        <p class="inputHeading">Full Name:</p>
+        <input type="text" formControlName="fullName" placeholder="Enter your full name">
+        @if (registerForm.controls.fullName.invalid && registerForm.controls.fullName.touched) {
+        <small class="error">Full Name is required.</small>
+        }
 
-    <p class="inputHeading">Password:</p>
-    <input type="password" placeholder="Create a password">
+        <p class="inputHeading">Email:</p>
+        <input type="email" formControlName="email" placeholder="Enter your email">
+        @if (registerForm.controls.email.invalid && registerForm.controls.email.touched) {
+        <small class="error">Please enter a valid email.</small>
+        }
 
-    <p class="inputHeading">Confirm Password:</p>
-    <input type="password" placeholder="Confirm your password">
+        <p class="inputHeading">Password:</p>
+        <input type="password" formControlName="password" placeholder="Create a password">
+        @if (registerForm.controls.password.invalid && registerForm.controls.password.touched) {
+        <small class="error">Password must contain at least 6 characters.</small>
+        }
 
-    <button class="btn_register">Register</button>
+        <p class="inputHeading">Confirm Password:</p>
+        <input type="password" formControlName="confirmPassword" placeholder="Confirm your password">
+        @if (registerForm.controls.confirmPassword.invalid && registerForm.controls.confirmPassword.touched) {
+        <small class="error">Please confirm your password.</small>
+        }
+        @if (registerForm.hasError('passwordMismatch') && registerForm.controls.confirmPassword.touched &&
+        registerForm.controls.confirmPassword.value) {
+        <small class="error">Passwords do not match!</small>
+        }
+
+        <button type="submit" class="btn_register">Register</button>
+
+    </form>
 
     <h4>Already have an account?</h4>
     <button routerLink="/login" class="btn_signIn">Sign in</button>

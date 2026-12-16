@@ -83,3 +83,12 @@
     color: black;
     margin-bottom: 8px;
 }
+
+.error {
+    display: block;
+    color: red;
+    font-size: 13px;
+    margin-top: 1px;
+    margin-bottom: 5px;
+    text-align: left;
+}
