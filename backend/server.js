@@ -1,4 +1,11 @@
+const dns = require('node:dns');
+
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
+require('dotenv').config();
+
 const express = require('express');
+const connectDB = require('./config/db');
 
 const app = express();
 
@@ -14,12 +21,24 @@ app.post('/register', (req, res) => {
 
     console.log(fullName);
     console.log(email);
-    console.log(password);
+    // console.log(password);
 
     res.send('Registration request received!');
 
 });
 
-app.listen(5000, () => {
-    console.log('Server running on port 5000');
-});
+const startServer = async () => {
+    try {
+        await connectDB();
+
+        app.listen(5000, () => {
+            console.log('Server running on port 5000');
+        });
+    }
+    catch (error) {
+        console.error('Server startup failed:', error.message);
+        process.exit(1);
+    }
+};
+
+startServer();

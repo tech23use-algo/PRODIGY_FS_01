@@ -38,12 +38,11 @@ export class Register {
     { validators: passwordMatchValidator });
 
   onSubmit() {
-    if (this.registerForm.value) {
-      console.log(this.registerForm.value);
-    }
-
-    else {
-      alert("Form Invalid");
-    }
+  if (this.registerForm.invalid) {
+    this.registerForm.markAllAsTouched();
+    return;
   }
+
+  console.log(this.registerForm.value);
+}
 }
