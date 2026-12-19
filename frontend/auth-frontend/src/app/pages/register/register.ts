@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators, ValidationErrors, ValidatorFn, AbstractControl } from '@angular/forms';
+import { AuthService } from '../../services/auth';
 
 const passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
 
@@ -18,6 +19,8 @@ const passwordMatchValidator: ValidatorFn = (control: AbstractControl): Validati
   templateUrl: './register.html',
 })
 export class Register {
+
+  constructor(private authService: AuthService) { }
 
   registerForm = new FormGroup({
 
@@ -38,11 +41,22 @@ export class Register {
     { validators: passwordMatchValidator });
 
   onSubmit() {
-  if (this.registerForm.invalid) {
-    this.registerForm.markAllAsTouched();
-    return;
-  }
+    if (this.registerForm.invalid) {
+      this.registerForm.markAllAsTouched();
+      return;
+    }
 
-  console.log(this.registerForm.value);
-}
+    const { fullName, email, password } = this.registerForm.value;
+
+    this.authService.register({ fullName, email, password }).subscribe({
+      next: (response) => {
+        console.log('Registration successful:', response);
+      },
+      error: (error) => {
+        console.error('Registration failed:', error);
+      }
+    });
+
+
+  }
 }

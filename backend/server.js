@@ -1,4 +1,5 @@
 const dns = require('node:dns');
+const authRoutes = require('./routes/authRoutes');
 
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
@@ -10,6 +11,7 @@ const connectDB = require('./config/db');
 const app = express();
 
 app.use(express.json());
+app.use('/api/auth', authRoutes);
 
 app.get('/', (req, res) => {
     res.send('Authentication Backend is Running!');
@@ -21,7 +23,7 @@ app.post('/register', (req, res) => {
 
     console.log(fullName);
     console.log(email);
-    // console.log(password);
+    console.log(password);
 
     res.send('Registration request received!');
 
