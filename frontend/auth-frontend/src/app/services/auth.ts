@@ -11,8 +11,31 @@ export class AuthService {
     register(userData: any) {
         return this.http.post(
             'http://localhost:5000/api/auth/register',
-            userData
+            userData,
+            { withCredentials: true }
         );
     }
 
+    login(userData: any) {
+        return this.http.post(
+            'http://localhost:5000/api/auth/login',
+            userData,
+            { withCredentials: true }
+        );
+    }
+
+    getProfile() {
+        return this.http.get(
+            'http://localhost:5000/api/auth/profile',
+            { withCredentials: true }
+        );
+    }
+
+    logout() {
+        return this.http.post(
+            'http://localhost:5000/api/auth/logout',
+            {},
+            { withCredentials: true }
+        );
+    }
 }

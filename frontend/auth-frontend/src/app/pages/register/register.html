@@ -34,6 +34,13 @@
         }
 
         <button type="submit" class="btn_register">Register</button>
+        @if (successMessage()) {
+        <p class="successMessage">{{ successMessage() }}</p>
+        }
+
+        @if (errorMessage()) {
+        <p class="errorMessage">{{ errorMessage() }}</p>
+        }
 
     </form>
 

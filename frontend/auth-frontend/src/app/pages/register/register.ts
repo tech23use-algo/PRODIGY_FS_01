@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators, ValidationErrors, ValidatorFn, AbstractControl } from '@angular/forms';
 import { AuthService } from '../../services/auth';
@@ -19,6 +19,9 @@ const passwordMatchValidator: ValidatorFn = (control: AbstractControl): Validati
   templateUrl: './register.html',
 })
 export class Register {
+
+  successMessage = signal('');
+  errorMessage = signal('');
 
   constructor(private authService: AuthService) { }
 
@@ -49,11 +52,17 @@ export class Register {
     const { fullName, email, password } = this.registerForm.value;
 
     this.authService.register({ fullName, email, password }).subscribe({
-      next: (response) => {
+      next: (response: any) => {
+        this.successMessage.set('Registration successful! You can now login.');
+        this.errorMessage.set('');
         console.log('Registration successful:', response);
       },
+
       error: (error) => {
-        console.error('Registration failed:', error);
+        this.errorMessage.set(
+          error.error?.message || 'Registration failed. Please try again.'
+        );
+        this.successMessage.set('');
       }
     });
 

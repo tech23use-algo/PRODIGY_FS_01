@@ -92,3 +92,17 @@
     margin-bottom: 5px;
     text-align: left;
 }
+
+.successMessage {
+    color: green;
+    font-size: 14px;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.errorMessage {
+    color: red;
+    font-size: 14px;
+    text-align: center;
+    margin: 10px 0;
+}

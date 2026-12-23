@@ -1,17 +1,27 @@
 <div class="loginCard">
-    
+
     <h2>Welcome Back</h2>
     <p>Enter your details to sign in into your account.</p>
 
-    <p class="inputHeading">Email:</p>
-    <input type="text" placeholder="Enter your Email">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
 
-    <p class="inputHeading">Password:</p>
-    <input type="text" placeholder="Enter your Password">
+        <p class="inputHeading">Email:</p>
+        <input type="email" placeholder="Enter your Email" formControlName="email">
 
-    <button class="btn_signIn">Sign in</button>
+        <p class="inputHeading">Password:</p>
+        <input type="password" placeholder="Enter your Password" formControlName="password">
+
+        <p style="color: red; font-size: 13px;">
+            {{ errorMessage() }}
+        </p>
+
+        <button type="submit" class="btn_signIn">Sign in</button>
+
+    </form>
 
     <p>Don't have an account?</p>
-    <button routerLink="/register" class="btn_createAccount">Create an account</button>
+    <button routerLink="/register" class="btn_createAccount">
+        Create an account
+    </button>
 
 </div>
