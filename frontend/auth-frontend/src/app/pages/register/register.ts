@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators, ValidationErrors, ValidatorFn, AbstractControl } from '@angular/forms';
 import { AuthService } from '../../services/auth';
+import { Title } from '@angular/platform-browser';
 
 const passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
 
@@ -23,7 +24,12 @@ export class Register {
   successMessage = signal('');
   errorMessage = signal('');
 
-  constructor(private authService: AuthService) { }
+  constructor(
+    private authService: AuthService,
+    private title: Title
+  ) { 
+    this.title.setTitle('Register');
+  }
 
   registerForm = new FormGroup({
 

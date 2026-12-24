@@ -2,6 +2,7 @@
 import { Component, signal, OnInit } from '@angular/core';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../services/auth';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   standalone: true,
@@ -18,8 +19,11 @@ export class Dashboard implements OnInit {
 
   constructor(
     private authService: AuthService,
-    private router: Router
-  ) { }
+    private router: Router,
+    private title: Title
+  ) {
+    this.title.setTitle('Dashboard');
+  }
 
   ngOnInit() {
 

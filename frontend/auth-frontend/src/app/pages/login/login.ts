@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth';
 import { Router } from '@angular/router';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   standalone: true,
@@ -11,8 +12,9 @@ import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angula
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
-export class Login {
 
+
+export class Login {
   loginForm = new FormGroup({
     email: new FormControl('', [
       Validators.required,
@@ -27,8 +29,11 @@ export class Login {
 
   constructor(
     private authService: AuthService,
-    private router: Router
-  ) { }
+    private router: Router,
+    private title: Title
+  ) { 
+    this.title.setTitle('Login')
+  }
 
   onSubmit() {
 
