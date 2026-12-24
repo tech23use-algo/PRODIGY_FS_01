@@ -95,6 +95,29 @@
     background-color: #333;
 }
 
+.btn_logout {
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn_logout:hover {
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(36, 36, 220, 0.25);
+}
+
+.btn_logout:active {
+    transform: translateY(0);
+}
+
 
 
 
